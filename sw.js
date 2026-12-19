@@ -3,7 +3,7 @@
 // ensuite on les ressert depuis le cache avant d'aller sur internet.
 
 // Si tu modifies un fichier du site, change ce nom (v1 -> v2) : les visiteurs recevront la nouvelle version.
-var NOM_CACHE = 'calibresin-simple-v2';
+var NOM_CACHE = 'calibresin-simple-v3';
 
 // La liste des fichiers à garder.
 var FICHIERS = [
@@ -26,10 +26,15 @@ self.addEventListener('activate', function (e) {
   );
 });
 
-// À chaque demande de fichier : cache d'abord, sinon internet.
-// (Les fichiers d'autres sites, comme les pubs Google, ne passent pas par ici.)
+// À chaque demande de fichier :
+//  - les pages (index.html...) : internet d'abord, pour toujours avoir la dernière version (cache si hors ligne) ;
+//  - les autres fichiers (images, GIF, css, js) : cache d'abord, c'est plus rapide.
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== self.location.origin) return;
+  if (e.request.mode === 'navigate') {
+    e.respondWith(fetch(e.request).catch(function () { return caches.match(e.request).then(function (r) { return r || caches.match('index.html'); }); }));
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(function (enCache) { return enCache || fetch(e.request); })
   );
