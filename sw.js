@@ -3,7 +3,7 @@
 // ensuite on les ressert depuis le cache avant d'aller sur internet.
 
 // Si tu modifies un fichier du site, change ce nom (v1 -> v2) : les visiteurs recevront la nouvelle version.
-var NOM_CACHE = 'calibresin-simple-v3';
+var NOM_CACHE = 'calibresin-simple-v4';
 
 // La liste des fichiers à garder.
 var FICHIERS = [

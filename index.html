@@ -58,7 +58,17 @@
     <!-- ============ PAGE 2 : EXPOSITION ============ -->
     <section id="page-expo" hidden>
       <h2>Temps d'exposition</h2>
-      <p>Expose deux zones de résine pendant deux durées différentes et mesure l'épaisseur durcie de chacune.</p>
+      <p>Cette page calcule le temps d'exposition par couche à régler dans ton slicer, à partir de deux tests.</p>
+
+      <h3>Comment faire</h3>
+      <!-- Liste numérotée : les étapes du test -->
+      <ol>
+        <li><b>Fais deux tests d'exposition</b> avec une résine propre, à température ambiante : un temps court (par exemple 2 s) et un temps plus long (par exemple 6 s). Utilise la fonction « test d'exposition » de ton slicer ou de ton imprimante, ou imprime deux petits carrés avec des temps différents.</li>
+        <li><b>Mesure l'épaisseur durcie</b> de chaque zone au pied à coulisse, en mm (par exemple 0,08 mm pour 2 s et 0,20 mm pour 6 s).</li>
+        <li><b>Remplis les champs</b> ci-dessous : les deux temps, les deux épaisseurs, et la hauteur de couche que tu utilises à l'impression.</li>
+        <li><b>Lis le résultat</b> : c'est le temps d'exposition par couche à mettre dans ton slicer (avec l'exemple : 2,40 s).</li>
+      </ol>
+      <p class="note">Prends deux temps bien différents (au moins le double l'un de l'autre). Le temps 2 doit donner une épaisseur plus grande que le temps 1. Le résultat vaut pour cette résine, cette température et cette imprimante : refais le test si l'un des trois change. Ensuite, passe à la page Pièce.</p>
 
       <!-- Chaque « label » contient un texte et un champ de saisie -->
       <label>Temps 1 (s) <input id="e-t1" inputmode="decimal" placeholder="2"></label>
