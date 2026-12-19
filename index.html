@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Fait fonctionner la page correctement sur téléphone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalibResin – Calibrer une imprimante 3D résine</title>
+  <meta name="description" content="Calibre ton imprimante 3D résine LCD : pièce de test STL, échelle XY et Z, compensation de contour, temps d'exposition. Gratuit.">
+  <meta name="theme-color" content="#0d1017">
+  <!-- Fichiers qui font de la page une application installable (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <!-- Le style (couleurs, mise en page) est dans style.css -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ====== PUBLICITÉ GOOGLE ADSENSE ======
+       Quand ton compte AdSense est validé, enlève les « commentaires » autour de la ligne
+       ci-dessous et remplace ca-pub-XXXXXXXXXXXXXXXX par ton identifiant :
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+</head>
+<body>
+
+  <!-- En-tête avec le nom de l'application -->
+  <header>
+    <h1>CalibResin</h1>
+    <p>Calibration d'imprimante 3D résine</p>
+  </header>
+
+  <!-- Barre de boutons pour changer de page -->
+  <nav>
+    <button id="btn-guide">Guide</button>
+    <button id="btn-expo">Exposition</button>
+    <button id="btn-piece">Pièce</button>
+    <button id="btn-xy">XY</button>
+    <button id="btn-z">Z</button>
+  </nav>
+
+  <main>
+
+    <!-- ============ PAGE 1 : GUIDE ============ -->
+    <section id="page-guide">
+      <h2>Comment ça marche</h2>
+      <ol>
+        <li><b>Exposition</b> : trouve le bon temps d'exposition de ta résine.</li>
+        <li><b>Pièce</b> : télécharge le fichier de test et imprime-le.</li>
+        <li><b>Mesure</b> la pièce avec un pied à coulisse.</li>
+        <li><b>XY et Z</b> : entre tes mesures, l'app calcule les réglages à mettre dans ton slicer.</li>
+        <li>Réimprime et recommence si besoin : 1 à 2 passes suffisent.</li>
+      </ol>
+      <p class="note">Garde toujours le même lavage et la même post-cuisson : sinon la calibration ne vaut plus rien.</p>
+
+      <!-- Emplacement d'une publicité (voir le commentaire en haut de la page) -->
+      <div class="pub" id="pub-1"></div>
+    </section>
+
+    <!-- ============ PAGE 2 : EXPOSITION ============ -->
+    <section id="page-expo" hidden>
+      <h2>Temps d'exposition</h2>
+      <p>Expose deux zones de résine pendant deux durées différentes et mesure l'épaisseur durcie de chacune.</p>
+
+      <!-- Chaque « label » contient un texte et un champ de saisie -->
+      <label>Temps 1 (s) <input id="e-t1" inputmode="decimal" placeholder="2"></label>
+      <label>Épaisseur 1 (mm) <input id="e-c1" inputmode="decimal" placeholder="0.08"></label>
+      <label>Temps 2 (s) <input id="e-t2" inputmode="decimal" placeholder="6"></label>
+      <label>Épaisseur 2 (mm) <input id="e-c2" inputmode="decimal" placeholder="0.20"></label>
+      <label>Hauteur de couche (mm) <input id="e-couche" inputmode="decimal" value="0.05"></label>
+
+      <!-- Le résultat est écrit ici par le fichier app.js -->
+      <div class="resultat" id="r-expo"></div>
+    </section>
+
+    <!-- ============ PAGE 3 : PIÈCE DE TEST ============ -->
+    <section id="page-piece" hidden>
+      <h2>Pièce de test</h2>
+      <p>Un cadre (axes X et Y) et deux colonnes de 10 et 30 mm (axe Z).</p>
+
+      <label>Extérieur X (mm) <input id="p-x" inputmode="decimal" value="60"></label>
+      <label>Extérieur Y (mm) <input id="p-y" inputmode="decimal" value="45"></label>
+      <label>Épaisseur de paroi (mm) <input id="p-paroi" inputmode="decimal" value="5"></label>
+      <label>Hauteur du cadre (mm) <input id="p-h" inputmode="decimal" value="12"></label>
+
+      <button class="gros" id="btn-stl">Télécharger le fichier STL</button>
+      <p class="note" id="m-stl"></p>
+
+      <p class="note">Mesure toujours à mi-hauteur du cadre, après lavage et post-cuisson, à température ambiante.</p>
+    </section>
+
+    <!-- ============ PAGE 4 : MESURES XY ============ -->
+    <section id="page-xy" hidden>
+      <h2>Échelle XY et compensation</h2>
+      <p>Entre les cotes du cadre (en mm). Les cotes théoriques sont celles de la pièce de test.</p>
+
+      <h3>Comment mesurer</h3>
+      <!-- GIF animé : mesure du cadre à mi-hauteur (extérieur X/Y, intérieur X/Y) -->
+      <img class="gif" src="mesure-xy.gif" width="640" height="400" loading="lazy"
+           alt="Animation : mesurer le cadre à mi-hauteur, extérieur X et Y, intérieur X et Y">
+
+      <h3>Axe X</h3>
+      <label>Théorique extérieur <input id="xy-nxe" inputmode="decimal" value="60"></label>
+      <label>Théorique intérieur <input id="xy-nxi" inputmode="decimal" value="50"></label>
+      <label>Mesuré extérieur <input id="xy-mxe" inputmode="decimal" placeholder="60.12"></label>
+      <label>Mesuré intérieur <input id="xy-mxi" inputmode="decimal" placeholder="49.90"></label>
+
+      <h3>Axe Y</h3>
+      <label>Théorique extérieur <input id="xy-nye" inputmode="decimal" value="45"></label>
+      <label>Théorique intérieur <input id="xy-nyi" inputmode="decimal" value="35"></label>
+      <label>Mesuré extérieur <input id="xy-mye" inputmode="decimal" placeholder="45.10"></label>
+      <label>Mesuré intérieur <input id="xy-myi" inputmode="decimal" placeholder="34.92"></label>
+
+      <h3>Réglages déjà appliqués dans ton slicer</h3>
+      <label>Échelle X (%) <input id="xy-ax" inputmode="decimal" value="100"></label>
+      <label>Échelle Y (%) <input id="xy-ay" inputmode="decimal" value="100"></label>
+      <label>Compensation de contour (mm) <input id="xy-ac" inputmode="decimal" value="0"></label>
+
+      <div class="resultat" id="r-xy"></div>
+    </section>
+
+    <!-- ============ PAGE 5 : MESURES Z ============ -->
+    <section id="page-z" hidden>
+      <h2>Échelle Z</h2>
+      <p>Mesure la hauteur des deux colonnes de la pièce de test.</p>
+
+      <h3>Comment mesurer</h3>
+      <!-- GIF animé : mesure des deux colonnes Z10 et Z30 et calcul de l'échelle -->
+      <img class="gif" src="mesure-z.gif" width="640" height="400" loading="lazy"
+           alt="Animation : mesurer la hauteur des colonnes Z10 et Z30 et calcul de l'échelle Z">
+
+      <label>Hauteur théorique 1 (mm) <input id="z-h1" inputmode="decimal" value="10"></label>
+      <label>Mesurée 1 (mm) <input id="z-m1" inputmode="decimal" placeholder="10.06"></label>
+      <label>Hauteur théorique 2 (mm) <input id="z-h2" inputmode="decimal" value="30"></label>
+      <label>Mesurée 2 (mm) <input id="z-m2" inputmode="decimal" placeholder="30.16"></label>
+      <label>Échelle Z déjà appliquée (%) <input id="z-a" inputmode="decimal" value="100"></label>
+
+      <div class="resultat" id="r-z"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="confidentialite.html">Confidentialité</a>
+  </footer>
+
+  <!-- Le programme de l'application (à lire de haut en bas) -->
+  <script src="app.js"></script>
+</body>
+</html>

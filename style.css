@@ -1,0 +1,78 @@
+/* ===== COULEURS =====
+   Les « variables » ci-dessous sont des noms pour les couleurs : on les réutilise plus bas avec var(...). */
+:root {
+  --fond: #f3f5f9;       /* fond de la page */
+  --carte: #ffffff;      /* fond des champs et des boutons */
+  --texte: #141a26;      /* couleur du texte */
+  --gris: #5b6577;       /* texte secondaire */
+  --bord: #dde2ec;       /* couleur des bordures */
+  --accent: #4b6bff;     /* bleu des boutons */
+}
+/* Si le téléphone est en mode sombre, on change les couleurs */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0d1017; --carte: #161b26; --texte: #e8ecf5;
+    --gris: #9aa4b8; --bord: #262d3d; --accent: #7c93ff;
+  }
+}
+
+/* ===== BASE ===== */
+* { box-sizing: border-box; }               /* la largeur inclut les marges intérieures */
+body {
+  margin: 0;                                /* pas de marge autour de la page */
+  background: var(--fond);
+  color: var(--texte);
+  font: 16px/1.5 system-ui, sans-serif;     /* police du système, 16 px */
+}
+[hidden] { display: none !important; }      /* un élément « hidden » est vraiment caché */
+
+/* ===== EN-TÊTE ET NAVIGATION ===== */
+header { padding: 16px 16px 4px; max-width: 640px; margin: 0 auto; }
+header h1 { margin: 0; font-size: 1.6rem; }
+header p { margin: 0; color: var(--gris); }
+
+nav { display: flex; gap: 8px; padding: 12px 16px; max-width: 640px; margin: 0 auto; overflow-x: auto; }
+nav button {
+  flex: 1; padding: 10px 14px;
+  border: 1px solid var(--bord); border-radius: 999px;   /* bouton tout rond */
+  background: var(--carte); color: var(--texte);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+nav button.actif { background: var(--accent); border-color: var(--accent); color: #fff; }   /* page en cours */
+
+/* ===== CONTENU ===== */
+main { max-width: 640px; margin: 0 auto; padding: 0 16px 24px; }
+h2 { margin: 8px 0; }
+h3 { margin: 18px 0 4px; font-size: 1rem; color: var(--gris); }
+
+label { display: block; margin: 10px 0; font-size: .9rem; color: var(--gris); }
+input {
+  display: block; width: 100%; margin-top: 4px; padding: 11px 12px;
+  border: 1px solid var(--bord); border-radius: 10px;
+  background: var(--carte); color: var(--texte); font: inherit; font-size: 1.05rem;
+}
+
+.gros {
+  width: 100%; margin: 12px 0; padding: 14px;
+  border: 0; border-radius: 12px; background: var(--accent); color: #fff;
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+
+.note { color: var(--gris); font-size: .9rem; }
+.gif { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--bord); }
+
+/* La boîte où s'affichent les résultats */
+.resultat { margin-top: 16px; }
+.resultat .boite {
+  background: var(--carte); border: 1px solid var(--bord);
+  border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+}
+.resultat .boite small { display: block; color: var(--gris); }
+.resultat .boite b { font-size: 1.4rem; }
+.resultat .erreur { color: var(--gris); border: 1px dashed var(--bord); border-radius: 12px; padding: 12px; }
+
+/* Emplacement de pub : réserve un peu de place pour que la page ne saute pas */
+.pub { min-height: 100px; margin-top: 16px; }
+
+footer { text-align: center; padding: 16px; font-size: .85rem; }
+footer a { color: var(--gris); }
